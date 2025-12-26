@@ -4,14 +4,9 @@ const bodyParser = require('body-parser');
 const { MongoClient, ServerApiVersion } = require('mongodb');
 const app = express();
 
-const username = 'mdomorfarukdeveloper988_db_user';
-const password = 'MH2iZLf5bDiDNEj9';
-
 app.use(cors());
 app.use(bodyParser.json())
 
-
-const uri = "mongodb+srv://mdomorfarukdeveloper988_db_user:MH2iZLf5bDiDNEj9@cluster0.2xwfxzc.mongodb.net/?appName=Cluster0";
 
 // Create a MongoClient with a MongoClientOptions object to set the Stable API version
 const client = new MongoClient(uri, {
