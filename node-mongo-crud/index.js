@@ -13,6 +13,10 @@ const client = new MongoClient(uri);
 client.connect().then((client)=>{
     console.log('client is connected');
     const collection = client.db('Organicdb').collection('products')
+    app.get('/products', async (req, res)=>{
+        const products = await collection.find({}).toArray();
+        res.send(products);
+    })
     app.post('/addProduct', (req, res) => {
         const product = req.body;
         collection.insertOne(product).then(result => {
