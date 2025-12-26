@@ -5,8 +5,9 @@ const { MongoClient } = require('mongodb');
 const app = express();
 
 app.use(cors());
-app.use(bodyParser.json())
-app.use(express.urlencoded({extended: true}));
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({extended:false}));
+
 const client = new MongoClient(uri);
 
 client.connect().then((client)=>{
@@ -15,8 +16,8 @@ client.connect().then((client)=>{
     app.post('/addProduct', (req, res) => {
         const product = req.body;
         collection.insertOne(product).then(result => {
-            console.log('added');
-            res.send(result);
+            console.log('data added successfully');
+            res.send('success');
         })
     })
 })
