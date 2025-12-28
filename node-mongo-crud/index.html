@@ -14,6 +14,13 @@
 
 </div>
 <script>
+    function deleteProduct(productId){
+        fetch('/delete/'+productId, {
+            method:'DELETE',
+        }).then(res => res.json()).then(result => {
+            console.log('Result: ', result)
+        })
+    }
     function loadProducts(){
     fetch('/products')
     .then(res => res.json())
@@ -21,7 +28,9 @@
         const container = document.getElementById('products');
         products.forEach(product => {
            const item = document.createElement('p');
-           item.innerHTML = `<strong>${product.name}</strong> -- price: ${product.price} quantity: ${product.quantity}`
+           item.innerHTML = `<strong>${product.name}</strong> -- price: ${product.price} quantity: ${product.quantity}
+<button onclick="deleteProduct('${product._id}')">Delete</button>
+`;
             container.appendChild(item)
         });
     })

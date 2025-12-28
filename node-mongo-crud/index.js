@@ -1,7 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
-const { MongoClient } = require('mongodb');
+const { MongoClient, ObjectId } = require('mongodb');
 const app = express();
 
 app.use(cors());
@@ -22,6 +22,13 @@ client.connect().then((client)=>{
         collection.insertOne(product).then(result => {
             console.log('data added successfully');
             res.send('success');
+        })
+    })
+
+    app.delete('/delete/:id', (req, res) => {
+        const productId = req.params.id;
+        collection.deleteOne({_id:  new ObjectId(productId)}).then((result)=>{
+            console.log(result);
         })
     })
 })
