@@ -29,29 +29,20 @@ client.connect().then((client)=>{
         const product = req.body;
         collection.insertOne(product).then(result => {
             console.log('data added successfully');
-            res.send('success');
+            res.redirect('/');
         })
     })
 
     app.patch('/update/:id', (req, res)=>{
         collection.updateOne({_id:new ObjectId(req.params.id)}, {$set:{price: req.body.price, quantity: req.body.quantity}}).then(result => {
-            console.log(result);
-            res.send(result);
+            res.send(result.modifiedCount > 0);
         })
     })
 
     app.delete('/delete/:id', (req, res) => {
         const productId = req.params.id;
         collection.deleteOne({_id:  new ObjectId(productId)}).then((result)=>{
-            if(result.deletedCount === 1){
-                const message = 'Deleted Successfull!';
-                console.log(message);
-                res.json(message);
-            }else{
-                const message = 'No Deleted Successfull!';
-                console.log(message);
-                res.json(message);
-            }
+            res.send(result.deletedCount > 0);
         })
     })
 })
