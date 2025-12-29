@@ -11,6 +11,8 @@
     <button type="submit">Add Product</button>
 </form>
 <div id="products">
+</div>
+<div id="update">
 
 </div>
 <script>
@@ -29,6 +31,7 @@
         products.forEach(product => {
            const item = document.createElement('p');
            item.innerHTML = `<strong>${product.name}</strong> -- price: ${product.price} quantity: ${product.quantity}
+<button onclick="loadProduct('${product._id}')">Update</button>
 <button onclick="deleteProduct('${product._id}')">Delete</button>
 `;
             container.appendChild(item)
@@ -36,6 +39,20 @@
     })
     }
     loadProducts();
+
+    function loadProduct(productId){
+        fetch(`/product/${productId}`)
+            .then(res => res.json())
+            .then(product => {
+                const update = document.getElementById('update');
+                update.innerHTML = `
+                <h3>Update: ${product._id} </h3>
+                price: <input type="text" value="${product.price}" id="price" /></br>
+                quantity: <input type="text" value="${product.quantity}" id="quantity" /></br>
+                <button>Submit</button>
+                `;
+            })
+    }
 </script>
 </body>
 </html>

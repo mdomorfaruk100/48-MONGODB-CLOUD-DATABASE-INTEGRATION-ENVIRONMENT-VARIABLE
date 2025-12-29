@@ -16,6 +16,14 @@ client.connect().then((client)=>{
     app.get('/products', async (req, res)=>{
         const products = await collection.find({}).toArray();
         res.send(products);
+    });
+
+    app.get('/product/:id', (req, res)=>{
+        const productId = req.params.id;
+        collection.find({_id: new ObjectId(productId)}).toArray().then(product => {
+            res.send(product[0]);
+        })
+
     })
     app.post('/addProduct', (req, res) => {
         const product = req.body;
@@ -28,7 +36,15 @@ client.connect().then((client)=>{
     app.delete('/delete/:id', (req, res) => {
         const productId = req.params.id;
         collection.deleteOne({_id:  new ObjectId(productId)}).then((result)=>{
-            console.log(result);
+            if(result.deletedCount === 1){
+                const message = 'Deleted Successfull!';
+                console.log(message);
+                res.json(message);
+            }else{
+                const message = 'No Deleted Successfull!';
+                console.log(message);
+                res.json(message);
+            }
         })
     })
 })
