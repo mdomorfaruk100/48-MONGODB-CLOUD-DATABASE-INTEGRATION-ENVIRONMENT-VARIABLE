@@ -33,6 +33,13 @@ client.connect().then((client)=>{
         })
     })
 
+    app.patch('/update/:id', (req, res)=>{
+        collection.updateOne({_id:new ObjectId(req.params.id)}, {$set:{price: req.body.price, quantity: req.body.quantity}}).then(result => {
+            console.log(result);
+            res.send(result);
+        })
+    })
+
     app.delete('/delete/:id', (req, res) => {
         const productId = req.params.id;
         collection.deleteOne({_id:  new ObjectId(productId)}).then((result)=>{

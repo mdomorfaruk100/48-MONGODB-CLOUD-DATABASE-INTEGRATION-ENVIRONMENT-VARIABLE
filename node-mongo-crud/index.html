@@ -16,6 +16,22 @@
 
 </div>
 <script>
+    function updateProduct(id){
+        const price = document.getElementById('price').value;
+        const quantity = document.getElementById('quantity').value;
+        const product = {id, price, quantity};
+        fetch('/update/'+id, {
+            method:'PATCH',
+            body:JSON.stringify(product),
+            headers:{
+                'Content-type':'application/json; charset=UTF-8'
+            }
+        })
+            .then(res => res.json())
+            .then(updatedProduct => {
+                console.log(updatedProduct);
+            })
+    }
     function deleteProduct(productId){
         fetch('/delete/'+productId, {
             method:'DELETE',
@@ -49,10 +65,11 @@
                 <h3>Update: ${product._id} </h3>
                 price: <input type="text" value="${product.price}" id="price" /></br>
                 quantity: <input type="text" value="${product.quantity}" id="quantity" /></br>
-                <button>Submit</button>
+                <button onclick="updateProduct('${product._id}')">Submit</button>
                 `;
             })
     }
+
 </script>
 </body>
 </html>
